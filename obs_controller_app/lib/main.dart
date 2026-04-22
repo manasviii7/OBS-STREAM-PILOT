@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/connection_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,166 +11,57 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: "OBS Pilot",
       debugShowCheckedModeBanner: false,
-      title: "OBS Controller",
+
+      // 🔥 GLOBAL THEME
       theme: ThemeData(
-        primarySwatch: Colors.indigo,
-      ),
-      home: const MainScreen(),
-    );
-  }
-}
+        fontFamily: "Poppins",
 
-class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+        // Primary colors (matches your UI)
+        primaryColor: const Color(0xFF7B2D2D),
 
-  @override
-  State<MainScreen> createState() => _MainScreenState();
-}
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF7B2D2D),
+        ),
 
-class _MainScreenState extends State<MainScreen> {
-  int currentIndex = 0;
+        scaffoldBackgroundColor: const Color(0xFFF5EDE4),
 
-  final screens = [
-    const DashboardScreen(),
-    const SceneScreen(),
-    const AudioScreen(),
-  ];
+        // 🔹 BUTTON STYLE (applies everywhere)
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF7B2D2D),
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
+            textStyle: const TextStyle(
+              fontWeight: FontWeight.bold,
+              letterSpacing: 0.5,
+            ),
+          ),
+        ),
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: screens[currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: currentIndex,
-        onTap: (index) => setState(() => currentIndex = index),
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: "Dashboard"),
-          BottomNavigationBarItem(icon: Icon(Icons.movie), label: "Scenes"),
-          BottomNavigationBarItem(icon: Icon(Icons.volume_up), label: "Audio"),
-        ],
-      ),
-    );
-  }
-}
+        // 🔹 INPUT FIELD STYLE
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: const Color(0xFFF5EDE4),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+        ),
 
-//////////////////////////////////////////////////
-// DASHBOARD
-//////////////////////////////////////////////////
-
-class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
-
-  Widget buildButton(String text, IconData icon, Color color) {
-    return ElevatedButton.icon(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        minimumSize: const Size(double.infinity, 55),
-      ),
-      onPressed: () {},
-      icon: Icon(icon),
-      label: Text(text),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Dashboard")),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            const Text("Status: 🔴 Offline"),
-            const SizedBox(height: 20),
-
-            buildButton("Start Stream", Icons.play_arrow, Colors.green),
-            buildButton("Stop Stream", Icons.stop, Colors.red),
-
-            const SizedBox(height: 20),
-
-            buildButton("Start Recording", Icons.fiber_manual_record, Colors.blue),
-            buildButton("Stop Recording", Icons.stop_circle, Colors.redAccent),
-          ],
+        // 🔹 TEXT STYLE
+        textTheme: const TextTheme(
+          bodyMedium: TextStyle(color: Color(0xFF3E2723)),
+          bodyLarge: TextStyle(color: Color(0xFF3E2723)),
         ),
       ),
-    );
-  }
-}
 
-//////////////////////////////////////////////////
-// SCENES
-//////////////////////////////////////////////////
-
-class SceneScreen extends StatelessWidget {
-  const SceneScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final scenes = ["Intro", "Gameplay", "BRB", "Ending"];
-
-    return Scaffold(
-      appBar: AppBar(title: const Text("Scenes")),
-      body: ListView.builder(
-        itemCount: scenes.length,
-        itemBuilder: (context, index) {
-          return ListTile(
-            leading: const Icon(Icons.video_collection),
-            title: Text(scenes[index]),
-            trailing: ElevatedButton(
-              onPressed: () {},
-              child: const Text("Switch"),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-//////////////////////////////////////////////////
-// AUDIO
-//////////////////////////////////////////////////
-
-class AudioScreen extends StatefulWidget {
-  const AudioScreen({super.key});
-
-  @override
-  State<AudioScreen> createState() => _AudioScreenState();
-}
-
-class _AudioScreenState extends State<AudioScreen> {
-  double volume = 50;
-  bool isMuted = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Audio Control")),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            const Text("Microphone"),
-            Slider(
-              value: volume,
-              min: 0,
-              max: 100,
-              onChanged: (val) {
-                setState(() => volume = val);
-              },
-            ),
-
-            SwitchListTile(
-              title: const Text("Mute"),
-              value: isMuted,
-              onChanged: (val) {
-                setState(() => isMuted = val);
-              },
-            ),
-          ],
-        ),
-      ),
+      // 🚀 START SCREEN
+      home: const ConnectionScreen(),
     );
   }
 }

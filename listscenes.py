@@ -1,6 +1,6 @@
 import obsws_python as obs
 
-client = obs.ReqClient(host="localhost", port=4455, password="cocobaby@130306")
+client = obs.ReqClient(host="localhost", port=4455, password="manasvi@123")
 
 scenes = client.get_scene_list()
 print("🎬 Available scenes:")
