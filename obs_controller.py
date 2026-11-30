@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+OBS_PASSWORD = os.getenv("OBS_PASSWORD", "your_obs_websocket_password")
+
 from obswebsocket import obsws, requests
 import sqlite3
 from datetime import datetime
@@ -5,7 +10,7 @@ from datetime import datetime
 # OBS WebSocket connection
 host = "localhost"
 port = 4455
-password = "cocobaby@130306"
+password = OBS_PASSWORD
 ws = obsws(host, port, password)
 ws.connect()
 print("✅ Connected to OBS")

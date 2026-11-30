@@ -2,8 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static String baseUrl = "http://10.20.63.139:5500";
-
+  static String baseUrl = "http://10.20.50.25:5500";
   static Future<bool> connect(
       String host, String port, String password) async {
     try {
